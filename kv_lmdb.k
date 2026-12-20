@@ -1,7 +1,7 @@
 namespace kv_lmdb;
 
 import std;
-import .internal.core;
+import .internal.kv_lmdb_core;
 
 struct MvccEnv {
     latest_tx: i64     = 0,
@@ -36,7 +36,7 @@ fn commit_put(db: MvccEnv&, k: i64, v: i64) -> i64 {
 }
 
 fn read_tx(db: MvccEnv&, snap_tx: i64, k: i64) -> ReadResult {
-    if !core::valid_tx(snap_tx, db.latest_tx) || k <= 0 {
+    if !kv_lmdb_core::valid_tx(snap_tx, db.latest_tx) || k <= 0 {
         return ReadResult { ok: false, rc: 1, value: 0, version_tx: 0 };
     }
     var best_tx:  i64 = 0;

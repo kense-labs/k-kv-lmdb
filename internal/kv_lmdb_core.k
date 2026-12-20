@@ -1,4 +1,4 @@
-namespace core;
+namespace kv_lmdb_core;
 
 import std;
 
