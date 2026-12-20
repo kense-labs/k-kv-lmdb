@@ -1,6 +1,6 @@
 # k-kv-lmdb
 
-K0623 · 映射存储适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0623 · 映射存储适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LMDB 风格多版本快照只读事务，按提交事务号 txid 读取历史版本，后续写入不污染旧快照视图。
 
@@ -11,7 +11,7 @@ LMDB 风格多版本快照只读事务，按提交事务号 txid 读取历史版
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import kv_lmdb;`：
 
 ```sh
-k add kense-labs/k-kv-lmdb --version "^0.1.0"
+k add kense-labs/k-kv-lmdb --version "^0.1.1"
 k lock
 k audit
 ```
