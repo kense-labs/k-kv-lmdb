@@ -1,0 +1,8 @@
+{
+  "scope": "LMDB 风格多版本快照只读事务，按提交事务号 txid 读取历史版本，后续写入不污染旧快照视图。",
+  "domain": "快照事务号 0..4 与键 0..3 及两次覆盖提交历史共 40 组读事务。",
+  "mutant": [
+    "        if db.key[i] == k && db.txid[i] <= snap_tx {",
+    "        if db.key[i] == k && db.txid[i] < snap_tx {"
+  ]
+}
