@@ -19,5 +19,13 @@ fn main() {
     var db2 = kv_lmdb::MvccEnv { .. };
     let t3 = kv_lmdb::commit_put(db2, 5, 55);
     assert(kv_lmdb::read_tx(db2, t3, 5).value == 55 && kv_lmdb::read_tx(db, t1, 1).value == 100);
+    // diagnostic coverage
+    assert(kv_lmdb::lmdb_diagnostic(0) == "ok");
+    assert(kv_lmdb::lmdb_diagnostic(1) == "invalid snapshot transaction id");
+    assert(kv_lmdb::lmdb_diagnostic(99) == "key not visible in snapshot");
+    assert(kv_lmdb::lmdb_diagnostic(-1) == "key not visible in snapshot");
+    // edge coverage
+    let miss = kv_lmdb::read_tx(db, t1, 99);
+    assert(!miss.ok && miss.rc == 2);
     print("E2E OK");
 }

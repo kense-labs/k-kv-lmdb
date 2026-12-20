@@ -1,6 +1,6 @@
 package {
     name = "kv_lmdb"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0623 K 映射存储适配 (数据与存储 / 键值存储)"
