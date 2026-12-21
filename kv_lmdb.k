@@ -28,9 +28,9 @@ fn commit_put(db: MvccEnv&, k: i64, v: i64) -> i64 {
     if db.count >= 64 || k <= 0 { return 0; }
     db.latest_tx += 1;
     let i = db.count;
-    db.key[i] = k;
-    db.val[i] = v;
-    db.txid[i] = db.latest_tx;
+    db.key[(i) & 63] = k;
+    db.val[(i) & 63] = v;
+    db.txid[(i) & 63] = db.latest_tx;
     db.count = i + 1;
     return db.latest_tx;
 }
@@ -43,9 +43,9 @@ fn read_tx(db: MvccEnv&, snap_tx: i64, k: i64) -> ReadResult {
     var best_val: i64 = 0;
     for i in 0..db.count {
         if db.key[i] == k && db.txid[i] <= snap_tx {
-            if db.txid[i] >= best_tx {
-                best_tx = db.txid[i];
-                best_val = db.val[i];
+            if db.txid[(i) & 63] >= best_tx {
+                best_tx = db.txid[(i) & 63];
+                best_val = db.val[(i) & 63];
             }
         }
     }
